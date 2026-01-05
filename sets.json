@@ -5,8 +5,8 @@
     "image": null
   },
   {
-    "code": "FJMP",
-    "name": "Jumpstart 2020",
+    "code": "FJ25",
+    "name": "Foundations Jumpstart",
     "image": null
   },
   {
@@ -15,28 +15,8 @@
     "image": null
   },
   {
-    "code": "FDMU",
-    "name": "Dominaria United Jumpstart",
-    "image": null
-  },
-  {
-    "code": "FBRO",
-    "name": "The Brothers’ War Jumpstart",
-    "image": null
-  },
-  {
-    "code": "FONE",
-    "name": "Phyrexia: All Will Be One Jumpstart",
-    "image": null
-  },
-  {
-    "code": "FMOM",
-    "name": "March of the Machine Jumpstart",
-    "image": null
-  },
-  {
-    "code": "FJ25",
-    "name": "Foundations Jumpstart",
+    "code": "FJMP",
+    "name": "Jumpstart 2020",
     "image": null
   }
 ]

@@ -137,6 +137,36 @@
       border-radius: 12px;
       box-shadow: 0 12px 26px rgba(0,0,0,0.5);
     }
+    .set-card {
+      background: linear-gradient(135deg, rgba(40,60,90,0.7), rgba(20,26,40,0.9));
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      color: var(--text);
+      min-height: 120px;
+    }
+    .set-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+    }
+    .set-card h6 {
+      margin: 0;
+      align-self: center;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.2em;
+    }
+    .set-code {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      visibility: hidden;
+    }
     .instruction {
       text-align: center;
       margin-bottom: 22px;
@@ -220,12 +250,28 @@
     </div>
   </div>
 
+  <!-- Set selector modal -->
+  <div class="modal fade" id="setModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content" style="background: rgba(10,12,20,0.92); border: 1px solid rgba(255,255,255,0.08);">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Choose a Jumpstart Set</h5>
+        </div>
+        <div class="modal-body">
+          <div id="setGrid" class="row g-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const state = {
       themes: [],
       firstPick: null,
       secondPick: null,
       stage: 1,
+      sets: [],
     };
 
     const rarityOrder = { mythic: 3, rare: 2, uncommon: 1, common: 0 };
@@ -368,12 +414,37 @@
       box.innerHTML=`<div class="w-100"><img src="${card.image}" alt="${card.name}"><div class="mt-2 fw-semibold">${card.name}</div><div class="text-muted small text-uppercase">${card.rarity}</div></div>`;
     }
 
-    async function init() {
-      const resp = await fetch("themes/JTLA.json");
-      state.themes = await resp.json();
-      renderPinned();
-      renderChoices(pickThree());
+    function renderSetModal() {
+      const grid=document.getElementById("setGrid");
+      grid.innerHTML="";
+      state.sets.forEach(set=>{
+        const col=document.createElement('div');
+        col.className='col-12';
+        col.innerHTML=`<div class=\"set-card\" data-code=\"${set.code}\">
+            <div class=\"set-code\">${set.code}</div>
+            <h6 class=\"mt-1\">${set.name}</h6>
+            <div class=\"text-muted small\">Click to load themes</div>
+          </div>`;
+        col.querySelector('.set-card').addEventListener('click',()=>loadSet(set.code));
+        grid.appendChild(col);
+      });
+      const modal = new bootstrap.Modal(document.getElementById('setModal'), {backdrop:'static', keyboard:false});
+      modal.show();
+      state.modal = modal;
+    }
+
+    async function loadSet(code) {
+      const resp=await fetch(`themes/${code}.json`);
+      state.themes=await resp.json();
+      reset();
       showPreview(null);
+      if(state.modal){ state.modal.hide(); }
+    }
+
+    async function init() {
+      const setsResp = await fetch("sets.json");
+      state.sets = await setsResp.json();
+      renderSetModal();
     }
 
     reset();
