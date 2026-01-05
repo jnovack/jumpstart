@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Serve via nginx",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "docker inspect jumpstart-nginx >/dev/null 2>&1 || docker run -d --rm --name jumpstart-nginx -p 8080:80 -v ${workspaceFolder}:/usr/share/nginx/html:ro nginx:alpine; echo 'Server ready at http://localhost:8080'; sleep 1000000"
+      ],
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "http://localhost:8080",
+        "uriFormat": "http://localhost:8080",
+        "action": "openExternally"
+      },
+      "postDebugTask": "stop jumpstart nginx"
+    }
+  ]
+}

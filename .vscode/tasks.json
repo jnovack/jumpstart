@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "stop jumpstart nginx",
+      "type": "shell",
+      "command": "docker stop jumpstart-nginx >/dev/null 2>&1 || true",
+      "problemMatcher": []
+    }
+  ]
+}
