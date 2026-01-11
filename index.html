@@ -360,8 +360,7 @@
         counts.set(key, existing);
       });
       const lines = [];
-      lines.push(`// ${state.firstPick.name} + ${state.secondPick.name}`);
-      lines.push("// Avatar Jumpstart (JTLA)");
+      lines.push(`// (Jumpstart) ${state.firstPick.name} + ${state.secondPick.name}`);
       counts.forEach(c => {
         lines.push(`${c.count} ${c.name} (${c.set}) ${c.collector_number}`);
       });
